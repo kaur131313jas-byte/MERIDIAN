@@ -1,0 +1,367 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public builder profile stored in Firestore without private email or phone PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-zA-Z0-9_]+$" },
+        "headline": { "type": "string", "maxLength": 140 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "introVideoUrl": { "type": "string", "maxLength": 500 },
+        "introPosterUrl": { "type": "string", "maxLength": 500 },
+        "introDurationSec": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "ambitions": { "type": "string", "maxLength": 800 },
+        "vision": { "type": "string", "maxLength": 800 },
+        "skills": { "type": "array" },
+        "interests": { "type": "array" },
+        "lookingFor": { "type": "array" },
+        "education": { "type": "string", "maxLength": 240 },
+        "experience": { "type": "string", "maxLength": 500 },
+        "achievements": { "type": "array" },
+        "currentProject": { "type": "string", "maxLength": 240 },
+        "industry": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 80 },
+        "socialLinkedin": { "type": "string", "maxLength": 240 },
+        "socialGithub": { "type": "string", "maxLength": 240 },
+        "socialWebsite": { "type": "string", "maxLength": 240 },
+        "isPrivate": { "type": "boolean" },
+        "showOnlineStatus": { "type": "boolean" },
+        "socialVisibility": { "type": "string", "enum": ["everyone", "connections", "nobody"] },
+        "messagePrivacy": { "type": "string", "enum": ["everyone", "connections", "nobody"] },
+        "verified": { "type": "boolean" }
+      },
+      "required": ["uid", "name", "handle", "isPrivate", "verified"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Owner-only isolated contact details (email, phone).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "contactVisibility": { "type": "string", "enum": ["connections", "nobody"] },
+        "hideEmail": { "type": "boolean" },
+        "hidePhone": { "type": "boolean" }
+      },
+      "required": ["uid", "contactVisibility", "hideEmail", "hidePhone"]
+    },
+    "AmbitionVideo": {
+      "title": "AmbitionVideo",
+      "description": "Short introduction and ambition video post.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorHeadline": { "type": "string", "maxLength": 140 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "posterUrl": { "type": "string", "maxLength": 500 },
+        "durationSec": { "type": "number" },
+        "category": { "type": "string", "maxLength": 80 },
+        "industry": { "type": "string", "maxLength": 80 },
+        "tags": { "type": "array" },
+        "city": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["public", "connections", "private"] },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "savesCount": { "type": "number" }
+      },
+      "required": ["ownerId", "authorName", "title", "visibility", "likesCount", "commentsCount", "savesCount"]
+    },
+    "ProjectShowcase": {
+      "title": "ProjectShowcase",
+      "description": "Startup or project showcase card.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "mission": { "type": "string", "maxLength": 1000 },
+        "progress": { "type": "string", "maxLength": 600 },
+        "stage": { "type": "string", "enum": ["Concept", "Prototype", "Beta", "Launched", "Scaling"] },
+        "industry": { "type": "string", "maxLength": 80 },
+        "neededSkills": { "type": "array" },
+        "neededRoles": { "type": "array" },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "introVideoUrl": { "type": "string", "maxLength": 500 },
+        "city": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["public", "private"] }
+      },
+      "required": ["ownerId", "ownerName", "title", "stage", "visibility"]
+    },
+    "CollaborationOpportunity": {
+      "title": "CollaborationOpportunity",
+      "description": "Open collaboration listing for co-founders, teammates, mentors, or partners.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "skillsNeeded": { "type": "array" },
+        "region": { "type": "string", "maxLength": 80 },
+        "industry": { "type": "string", "maxLength": 80 },
+        "commitment": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["open", "closed"] }
+      },
+      "required": ["ownerId", "ownerName", "category", "title", "status"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "Professional community, ambition group, or startup discussion room.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "maxLength": 128 },
+        "creatorName": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "topic": { "type": "string", "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["Community", "Discussion Room", "Ambition Group"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "membersCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public", "private"] }
+      },
+      "required": ["creatorId", "creatorName", "name", "kind", "membersCount", "visibility"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Discussion message inside a community room.",
+      "type": "object",
+      "properties": {
+        "communityId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      },
+      "required": ["communityId", "authorId", "authorName", "body"]
+    },
+    "NetworkingEvent": {
+      "title": "NetworkingEvent",
+      "description": "Founder meetup, roundtable, or demo networking event.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "maxLength": 128 },
+        "hostName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "maxLength": 60 },
+        "format": { "type": "string", "enum": ["Online", "In-Person", "Hybrid"] },
+        "location": { "type": "string", "maxLength": 120 },
+        "dateIso": { "type": "string", "maxLength": 40 },
+        "attendeesCount": { "type": "number" }
+      },
+      "required": ["hostId", "hostName", "title", "format", "dateIso", "attendeesCount"]
+    },
+    "MentorshipRequest": {
+      "title": "MentorshipRequest",
+      "description": "Mentorship connection request between a mentee and mentor.",
+      "type": "object",
+      "properties": {
+        "menteeId": { "type": "string", "maxLength": 128 },
+        "menteeName": { "type": "string", "maxLength": 80 },
+        "mentorId": { "type": "string", "maxLength": 128 },
+        "mentorName": { "type": "string", "maxLength": 80 },
+        "focus": { "type": "string", "maxLength": 160 },
+        "note": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] }
+      },
+      "required": ["menteeId", "menteeName", "mentorId", "mentorName", "status"]
+    },
+    "ConnectionRecord": {
+      "title": "ConnectionRecord",
+      "description": "Bidirectional connection request between two users.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "recipientName": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] }
+      },
+      "required": ["senderId", "senderName", "recipientId", "recipientName", "status"]
+    },
+    "ConversationRecord": {
+      "title": "ConversationRecord",
+      "description": "Private direct or group conversation thread.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "title": { "type": "string", "maxLength": 100 },
+        "creatorId": { "type": "string", "maxLength": 128 },
+        "participantIds": { "type": "array" },
+        "requestStatus": { "type": "string", "enum": ["accepted", "pending", "declined"] },
+        "lastMessageText": { "type": "string", "maxLength": 240 }
+      },
+      "required": ["type", "title", "creatorId", "participantIds"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Individual message inside a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["text", "project", "invite", "media"] },
+        "text": { "type": "string", "maxLength": 2000 }
+      },
+      "required": ["conversationId", "senderId", "senderName", "kind", "text"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Confidential moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["user", "video", "project", "opportunity", "message", "community"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "User-scoped activity notification.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["connection", "message", "project", "opportunity", "comment", "system", "event", "mentorship"] },
+        "summary": { "type": "string", "maxLength": 240 },
+        "read": { "type": "boolean" }
+      },
+      "required": ["recipientId", "senderId", "senderName", "type", "summary", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public builder profiles without private contact PII."
+    },
+    "/users/{userId}/private/contact": {
+      "schema": { "$ref": "#/entities/UserPrivateContact" },
+      "description": "Isolated private email and phone number readable/writable only by owner."
+    },
+    "/users/{userId}/blocks/{blockedId}": {
+      "schema": "object",
+      "description": "Owner-only blocked accounts list."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationRecord" },
+      "description": "User-scoped notifications."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/AmbitionVideo" },
+      "description": "Introduction and ambition videos."
+    },
+    "/videos/{videoId}/likes/{userId}": {
+      "schema": "object",
+      "description": "Video like markers synchronized atomically with likesCount."
+    },
+    "/videos/{videoId}/saves/{userId}": {
+      "schema": "object",
+      "description": "Video bookmark markers synchronized atomically with savesCount."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": "object",
+      "description": "Comments on videos."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectShowcase" },
+      "description": "Startup and project showcases."
+    },
+    "/projects/{projectId}/updates/{updateId}": {
+      "schema": "object",
+      "description": "Project milestone updates."
+    },
+    "/projects/{projectId}/interests/{userId}": {
+      "schema": "object",
+      "description": "Collaborator join requests on projects."
+    },
+    "/opportunities/{oppId}": {
+      "schema": { "$ref": "#/entities/CollaborationOpportunity" },
+      "description": "Open collaboration opportunities."
+    },
+    "/opportunities/{oppId}/responses/{userId}": {
+      "schema": "object",
+      "description": "Responses to collaboration opportunities."
+    },
+    "/communities/{communityId}": {
+      "schema": { "$ref": "#/entities/Community" },
+      "description": "Professional communities, discussion rooms, and ambition groups."
+    },
+    "/communities/{communityId}/members/{userId}": {
+      "schema": "object",
+      "description": "Community membership docs."
+    },
+    "/communities/{communityId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community discussion posts."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/NetworkingEvent" },
+      "description": "Global founder events and networking meetups."
+    },
+    "/events/{eventId}/rsvps/{userId}": {
+      "schema": "object",
+      "description": "Event RSVP markers."
+    },
+    "/mentorships/{requestId}": {
+      "schema": { "$ref": "#/entities/MentorshipRequest" },
+      "description": "Mentorship connection requests."
+    },
+    "/connections/{connectionId}": {
+      "schema": { "$ref": "#/entities/ConnectionRecord" },
+      "description": "Connection invitations between users."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationRecord" },
+      "description": "Direct and group messaging threads."
+    },
+    "/conversations/{conversationId}/members/{userId}": {
+      "schema": "object",
+      "description": "Conversation membership documents."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Chat messages scoped strictly to conversation members."
+    },
+    "/follows/{followId}": {
+      "schema": "object",
+      "description": "Creator follow graph."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Confidential safety and moderation reports."
+    },
+    "/verifications/{userId}": {
+      "schema": "object",
+      "description": "Identity verification requests."
+    },
+    "/analytics/{userId}": {
+      "schema": "object",
+      "description": "Owner-scoped profile analytics counters."
+    },
+    "/admins/{userId}": {
+      "schema": "object",
+      "description": "Trusted admin lookup table (non-writable by clients)."
+    }
+  }
+}

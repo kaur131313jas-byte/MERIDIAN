@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --color-canvas: #f4f9ff;
+    --color-surface: #ffffff;
+    --color-ink: #0f2744;
+    --color-ink-muted: #4b6584;
+    --color-sky-border: #dbeafe;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: #f4f9ff;
+    color: #0f2744;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    color: #0f2744;
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #38bdf8;
+  }
+}
+
+/* Signature Sky Blue gradient utilities */
+.btn-sky {
+  background-image: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+  color: #ffffff;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
+}
+.btn-sky:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px -6px rgba(14, 165, 233, 0.45);
+}
+.btn-sky:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.surface-sky-card {
+  background-color: #ffffff;
+  border: 1px solid #d6ecfc;
+  box-shadow: 0 4px 20px -12px rgba(14, 116, 180, 0.14);
+}
+
+/* Dark Mode Theme Overrides */
+html.dark,
+html.dark body {
+  background-color: #0b1422;
+  color: #e6f0ff;
+}
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark .font-display {
+  color: #f0f6ff;
+}
+html.dark .surface-sky-card {
+  background-color: #122036;
+  border-color: #213758;
+  box-shadow: 0 6px 24px -14px rgba(0, 0, 0, 0.55);
+}
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/95,
+html.dark .bg-white\/85 {
+  background-color: #122036 !important;
+}
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/70,
+html.dark .bg-sky-50\/80,
+html.dark .bg-\[\#f4f9ff\] {
+  background-color: #0e1a2c !important;
+}
+html.dark .bg-sky-100 {
+  background-color: #172b47 !important;
+}
+html.dark .border-sky-100,
+html.dark .border-sky-200,
+html.dark .border-slate-200 {
+  border-color: #233a5e !important;
+}
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-\[\#0f2744\],
+html.dark .text-\[\#1e3a5f\] {
+  color: #edf4ff !important;
+}
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-\[\#334e68\],
+html.dark .text-\[\#4b6584\] {
+  color: #a9c0dc !important;
+}
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #7f9abf !important;
+}
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0e1a2c;
+  color: #edf4ff;
+  border-color: #274169;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6b88ae;
+}
+
+/* Smooth scrollbar hiding for vertical video feed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes subtleZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+.animate-reel-motion {
+  animation: subtleZoom 18s ease-out infinite alternate;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Official Sign in with Google button styles */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #747775;
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 18px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gsi-material-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.gsi-material-button:not(:disabled):hover {
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.28), 0 4px 8px 3px rgba(60, 64, 67, 0.14);
+  background-color: #f8faff;
+}
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  width: 100%;
+}
+.gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  min-width: 18px;
+}
+.gsi-material-button-contents {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.dark .gsi-material-button {
+  background-color: #131314 !important;
+  border-color: #8e918f !important;
+  color: #e3e3e3 !important;
+}
+html.dark .gsi-material-button:not(:disabled):hover {
+  background-color: #1f242c !important;
+}
+
+/* Instagram Story Rings & Micro-Animations */
+.ig-ring {
+  background: conic-gradient(from 210deg, #38bdf8, #0284c7, #6366f1, #ec4899, #f59e0b, #38bdf8);
+}
+.ig-close-ring {
+  background: conic-gradient(from 210deg, #10b981, #22c55e, #0ea5e9, #10b981);
+}
+
+@keyframes igHeartBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  25% {
+    opacity: 0.96;
+    transform: scale(1.18);
+  }
+  55% {
+    opacity: 0.92;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+.animate-ig-heart-burst {
+  animation: igHeartBurst 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Photo filter presets */
+.ig-filter-normal { filter: none; }
+.ig-filter-clarendon { filter: contrast(1.18) saturate(1.25) brightness(1.03); }
+.ig-filter-juno { filter: contrast(1.12) saturate(1.35) sepia(0.08); }
+.ig-filter-lark { filter: contrast(0.92) brightness(1.08) saturate(1.12); }
+.ig-filter-moon { filter: grayscale(1) contrast(1.15) brightness(1.06); }
+.ig-filter-valencia { filter: sepia(0.18) contrast(1.06) brightness(1.05) saturate(1.12); }
+.ig-filter-skyline { filter: hue-rotate(-6deg) contrast(1.1) saturate(1.22) brightness(1.04); }
+
+

@@ -1,0 +1,12 @@
+{
+  "name": "Meridian",
+  "description": "Video-first networking platform connecting ambitious founders, creators, innovators, and future leaders through vision, skills, and meaningful collaboration.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
